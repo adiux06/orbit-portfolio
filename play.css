@@ -1,0 +1,138 @@
+/* Studio controls */
+.header-actions {display:flex;justify-content:flex-end;align-items:center;gap:14px}
+.motion-switch {display:flex;gap:3px;align-items:center;justify-content:center;border:none;cursor:pointer;background:none;width:42px;height:42px;border-radius:50%;transition:background .35s}
+.motion-switch:hover,.motion-switch:focus-visible {background:#ffffff12}
+.motion-switch span {width:2px;height:17px;background:var(--lime);border-radius:2px;animation:meter 680ms ease-in-out infinite alternate}
+.motion-switch span:nth-child(2){animation-delay:-.48s;height:19px}
+.motion-switch span:nth-child(3){animation-delay:-.82s;height:21px}
+.motion-switch span:nth-child(4){animation-delay:-.16s;height:13px}
+.motion-switch span:nth-child(5){animation-delay:-.62s;height:14px}
+.paused .motion-switch span {animation:none;height:4px;background:var(--muted)}
+@keyframes meter {from{scale:1 .24}to{scale:1 1}}
+.transport {z-index:3;box-shadow:0 10px 36px #08031c55}
+.transport button.make {display:flex;width:auto;padding:0 15px 0 10px;align-items:center;gap:8px;border-radius:24px;font-size:14px;font-weight:600;color:var(--lime)}
+.transport .make svg {width:18px}
+.transport .make:hover {background:var(--lime);color:var(--ink)}
+.transport button:hover svg {transform:rotate(-9deg) scale(1.13)}
+.transport svg {transition:transform .25s ease}
+.interaction-hint {pointer-events:none;position:absolute;bottom:59px;left:50%;z-index:2;display:flex;align-items:center;gap:9px;translate:-50% 7px;font-size:13px;color:#e2dcf8;white-space:nowrap;opacity:0;transition:translate .32s,opacity .32s;background:#0d091dc7;backdrop-filter:blur(12px);border-radius:20px;padding:6px 14px}
+.hint-hand {color:var(--lime);display:inline-block;animation:spin 4s linear infinite}
+@media (hover:hover) {
+ body:not(.paused) .stage:not(.holding) #sculpture:hover + .interaction-hint {opacity:1;translate:-50% 0}
+}
+.stage.holding .transport {opacity:.56}
+#sketch {width:min(94vw,605px);max-width:none;max-height:92svh;border:1px solid #b5a2ff47;border-radius:28px;background:radial-gradient(ellipse at 0 10%,#37266966,transparent 75%),#100e1b;box-shadow:0 26px 100px #060212bf;color:var(--paper);padding:0}
+#sketch[open]{animation:unfold .42s cubic-bezier(.18,.9,.23,1.14)}
+#sketch::backdrop{background:#06030fc4;backdrop-filter:blur(10px)}
+html:has(#sketch[open]){overflow:hidden}
+@keyframes unfold{from{opacity:0;transform:translateY(42px) scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
+.sketch-body {padding:clamp(16px,4vw,28px)}
+.sketch-head,.sketch-options,.pigments,.pad-actions {display:flex;align-items:center;gap:14px;justify-content:space-between}
+.sketch-head h2 {font-weight:600;letter-spacing:-.06em;font-size:clamp(1.65rem,6vw,2.45rem);margin:0;line-height:1.08}
+.sketch-head h2 span {color:var(--lime)}
+.sketch-body p {margin:10px 0 19px;font-size:1rem;line-height:1.4;color:#bbb7cf}
+.sketch-body button:not(.button) {cursor:pointer;background:transparent;border:0}
+.sketch-body button:disabled {opacity:.4;cursor:default}
+.sketch-body .sketch-close {display:grid;place-items:center;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff26}
+.sketch-body .sketch-close:hover {background:#ffffff14}
+.pad-box {position:relative;background:radial-gradient(#b899ff40 1px,transparent 1px) center/20px 20px,#080711;overflow:hidden;border-radius:18px;box-shadow:inset 0 0 0 1px #ffffff18}
+.sketch-pad {display:block;width:100%;touch-action:none;cursor:crosshair;filter:drop-shadow(0 0 6px #ac8dff55)}
+.pad-empty {position:absolute;inset:45% 0 auto;text-align:center;color:#ccc2ee99;pointer-events:none;font-size:1.1rem}
+.pad-actions {justify-content:end;padding:0 12px 8px;gap:2px}
+.pad-actions button {font-size:14px;color:#d2c7ff;padding:6px 12px}
+.pad-actions button:enabled:hover {color:var(--lime)}
+.sketch-options {margin-top:18px;flex-wrap:wrap}
+.sketch-options input {font:inherit;background:#ffffff09;border:1px solid #ffffff2a;border-radius:12px;display:block;min-width:0;flex:1;width:120px;color:var(--paper);padding:10px 12px}
+.sketch-options input:focus {outline:1px solid var(--lime)}
+.pigments {gap:6px}
+.pigments button {--swatch:var(--violet);width:36px;height:36px;border-radius:50%;display:grid;place-content:center}
+.pigments button::before {content:"";width:25px;height:25px;background:var(--swatch);border-radius:50%;transition:scale .2s}
+.pigments button:nth-child(2) {--swatch:var(--lime)}
+.pigments button:nth-child(3) {--swatch:var(--pink)}
+.pigments button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--swatch)}
+.pigments button:hover::before {scale:1.13}
+.render-sketch {min-height:46px;cursor:pointer}
+.flip .story {cursor:text}
+.flip-trigger {z-index:7}
+.contact-orb small {position:absolute;bottom:19%;font-size:13px;letter-spacing:.06em;color:var(--paper)}
+.contact-orb::before {animation:spin 8s linear infinite}
+.contact-orb::after {animation:spin 12s linear infinite reverse}
+.contact-orb:hover {box-shadow:0 0 105px #ac81ff7a,inset 0 0 42px #8866ed55}
+.contact-orb,body:not(.paused) .contact-orb {rotate:none;transition:box-shadow .4s}
+.contact-orb i,.contact-orb b {transform-origin:center}
+.contact-orb span {transition:scale .5s ease,filter .5s ease}
+.contact-orb:hover span {scale:1.2;filter:drop-shadow(0 0 18px #b7e258a1)}
+@media(max-width:760px){
+ .header-actions {gap:6px}
+ .transport {gap:1px}
+ .transport button.make {font-size:13px;gap:6px}
+ .transport button {height:40px;width:40px}
+ .divider {margin-inline:3px}
+}
+@media(max-width:510px){
+ .render-sketch {width:100%}
+ .transport button.make {padding-inline:9px 11px}
+}
+body.paused #sketch[open] {animation:none}
+@media(prefers-reduced-motion:reduce) {
+ .motion-switch span {animation:none}
+ .interaction-hint {display:none}
+}
+/* Directed movement through the rest of the portfolio */
+.sr-only {position:absolute;clip-path:inset(50%);white-space:nowrap;width:1px;height:1px;overflow:hidden}
+.kinetic-line {display:inline-block;white-space:nowrap;perspective:480px}
+.kinetic-line>span {display:inline-block;transform-origin:50% 95%}
+body:not(.paused) .kinetic-line>span {transition:color .22s ease,translate .36s cubic-bezier(.14,.89,.37,1.45)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ body:not(.paused) .kinetic-line>span:hover {translate:0 -.16em;color:var(--paper)}
+ body:not(.paused) .kinetic-line>span:has(+span:hover),body:not(.paused) .kinetic-line>span:hover+span {translate:0 -.08em;color:var(--violet)}
+}
+.mobile-nav:not([hidden]) {animation:unfold .26s ease-out}
+.paused .mobile-nav:not([hidden]) {animation:none}
+.focus-item a {display:inline-flex;color:var(--lime);font-size:.9rem;padding:9px 0;transition:letter-spacing .3s}
+.focus-item a:hover {letter-spacing:.04em}
+.focus-item a::after {position:absolute;inset:0;content:"";z-index:7}
+.focus-item {padding-block:20px;isolation:isolate}
+.focus-item h3 {transition:transform .35s,color .35s}
+.focus-item p {font-size:1rem}
+.focus-item:hover .focus-symbol {scale:1.24}
+.project-card:target {border-color:#bcde7299;box-shadow:0 0 70px #8c6dfe1a}
+.project-card:focus-visible {outline:2px solid var(--lime);outline-offset:4px}
+.project-picker {display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;max-width:420px}
+.project-picker button,.stack-group div span {font-size:.91rem;border-radius:30px;border:1px solid #d4cfff32;padding:8px 14px;background:#171521;color:#e6e1ef;line-height:1.45}
+.project-picker button {cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.project-picker button:hover {border-color:var(--lime)}
+.project-picker [aria-pressed=true] {background:var(--lime);border-color:var(--lime);color:#151717}
+.stack-groups {min-width:0}
+.stack-group {grid-template-columns:112px 1fr;gap:14px;align-items:baseline}
+.stack-group>span {font-size:.76rem;color:#b8b1c9;letter-spacing:.06em}
+.stack-group div {display:flex;flex-wrap:wrap;gap:7px}
+.stack-group:hover div {transform:none}
+.stack-group div span {border:1px solid #262235;background:#191825;border-radius:8px;padding:6px 10px;transition:color .32s,background .32s,border-color .32s}
+.stack-group div span:hover {color:var(--lime);border-color:#b9e76b85}
+.stack-group div .lit {background:#432d72;color:#f2ebff;border-color:#b79aff}
+.stack-group div .dim {color:#9f9ba9;background:#ffffff03}
+.proof-stat strong {font-variant-numeric:tabular-nums}
+@media(max-width:1000px) {
+ .stack-group {grid-template-columns:1fr;gap:9px}
+ .contact-section {padding-inline:36px}
+ .contact-orb {right:7%}
+}
+@media(max-width:760px) {
+ .contact-section {padding-inline:25px;min-height:555px}
+ .stack-group {padding-block:14px}
+ .stack-section {gap:26px}
+ .focus-intro h2,.stack-heading h2,.about-left h2 {font-size:clamp(3.25rem,14vw,5rem)}
+ .section-heading h2 {font-size:clamp(2.5rem,11.8vw,5rem)}
+ .contact-content h2 {font-size:clamp(2.8rem,12vw,5.5rem)}
+ .project-content > p,.stack-heading > p:last-child {font-size:1rem}
+ .project-links a {font-size:.9rem}
+ .contact-orb {right:13%}
+ .contact-orb small {font-size:12px}
+}
+@media(min-width:761px) and (max-width:910px){
+ .hero h1 {font-size:11vw}
+ .header-actions {gap:4px}
+ .header-cta {padding-inline:13px}
+ .desktop-nav {gap:22px}
+}
